@@ -55,7 +55,8 @@ when the encoded file is missing.
 
 ## Hosted demos
 
-`public/demos/internal-app/` is a static copy of the warehouse & group-buy apps demo
+`public/demos/internal-app/` is a static copy of the warehouse & group-buy apps demo, plus the invite /
+approval pages (`invites.html`, `invite.html`, `key.html`)
 (built from the [`internal-app-demo`](https://github.com/stephenyctsedev/internal-app-demo) repo with
 `npm run build:demo`, which writes `docs/`). It runs on sample data in the visitor's browser and is served at
 `/Portfolio/demos/internal-app/`; the "Warehouse & Group Buy" folder in My Pictures links to it
