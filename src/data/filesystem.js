@@ -31,6 +31,10 @@ const mediaFile = (item, slug, index) => ({
 const liveLink = (project) => shortcut(`${project.linkVerb ?? 'Play'} ${project.folder}.url`, 'url', { app: 'external', payload: { url: project.url } });
 // A project whose code is public also gets a shortcut to its repository, after the live link.
 const sourceLink = (project) => shortcut('View source on GitHub.url', 'url', { app: 'external', payload: { url: project.sourceUrl } });
+// A project with a `story` (paragraphs on why and how it was built) gets it as a text file at the end of its
+// folder. `story: true` lets Explorer keep the photo thumbnails and offer "Read the story" in the task pane.
+export const STORY_FILE = 'The story.txt';
+const storyFile = (project) => ({ ...notepadFile(STORY_FILE, [project.name, '', ...project.story.flatMap((p, i) => (i ? ['', p] : [p]))].join('\n')), story: true });
 
 /**
  * The job a project was built at, if any. A project names it in `job` with the start of the
@@ -52,6 +56,7 @@ const projectFolder = (project, resume) => folder(
     ...project.media.map((item, index) => mediaFile(item, project.slug, index)),
     ...(project.url ? [liveLink(project)] : []),
     ...(project.sourceUrl ? [sourceLink(project)] : []),
+    ...(project.story?.length ? [storyFile(project)] : []),
   ],
   { icon: 'pictures', project, job: jobOfProject(project, resume) },
 );

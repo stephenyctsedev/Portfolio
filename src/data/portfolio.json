@@ -7,6 +7,12 @@
       "category": "company",
       "tagline": "Two mobile-first internal web apps I built for the store I work at, backed by Google Sheets.",
       "description": "A warehouse stock app (stock in/out, stocktake, multi-select bulk edits, camera barcode scanning, low-stock and shelf-refill alerts, movement history) and a weekly group-buy pickup counter (search by order number, name or product, swipe to confirm pickup with a timestamp). In production a Google Sheet is the database, and staff devices are bound with passkeys (WebAuthn) behind a Vercel serverless API. Bilingual Cantonese / English. The live demo runs on fictional sample data saved in your browser, so every feature can be tried safely.",
+      "story": [
+        "I work as a store associate at Sun Wah Supermarket. The warehouse stock list and the weekly group-buy orders were already kept in Google Sheets, and staff updated them by hand.",
+        "I didn't want to replace the Sheets, because everyone already knew how to use them. So I built two phone apps that read and write the same Sheets live: one for the warehouse (stock in and out, stocktake, barcode scanning) and one for checking off group-buy pickups at the counter. Every save re-reads the Sheet and finds the row by its item code or order number, so someone editing the Sheet by hand at the same time is never overwritten.",
+        "The apps went through several versions: a first prototype, then versions on Muse Space, then Claude Artifacts that run inside claude.ai through the user's own Google connector, and finally a web app on Vercel. The web app gives each person a key that I approve in a private Sheet, sets read or write access per app, and signs in each device with a passkey (Face ID or fingerprint).",
+        "The staff work in Chinese, so both apps switch between Chinese and English. This portfolio copy has the business details removed and runs on made-up data saved in your browser, so you can try every feature without breaking anything."
+      ],
       "tech": [
         "React",
         "TypeScript",

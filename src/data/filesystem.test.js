@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import resume from './resume.json';
 import portfolioData from './portfolio.json';
-import { buildFileSystem, resolvePath, parentPath, jobOfProject, PATHS } from './filesystem.js';
+import { buildFileSystem, resolvePath, parentPath, jobOfProject, PATHS, STORY_FILE } from './filesystem.js';
 
 describe('fake file system', () => {
   const fs = buildFileSystem(resume);
@@ -201,6 +201,19 @@ describe('a project built at a job', () => {
     const links = folder.children.filter((c) => c.kind === 'shortcut');
     expect(links.map((c) => c.name)).toEqual(['Try Warehouse & Group Buy.url', 'View source on GitHub.url']);
     expect(links[1].open).toEqual({ app: 'external', payload: { url: 'https://github.com/stephenyctsedev/internal-app-demo' } });
-    expect(folder.children.filter((c) => c.kind === 'file')).toHaveLength(folder.project.media.length);
+    expect(folder.children.filter((c) => c.mediaKind)).toHaveLength(folder.project.media.length);
+  });
+  it('ends the folder with the project\'s story as a text file', () => {
+    const story = folder.children.at(-1);
+    expect(story).toMatchObject({ name: STORY_FILE, kind: 'file', icon: 'txt', story: true });
+    expect(story.open.app).toBe('notepad');
+    const text = story.open.payload.text;
+    expect(text.startsWith('Warehouse Stock & Group-Buy Pickup Apps\n\n')).toBe(true);
+    for (const para of folder.project.story) expect(text).toContain(para);
+    expect(text.split('\n\n')).toHaveLength(folder.project.story.length + 1);
+  });
+  it('gives no story file to a project without one', () => {
+    const coin = resolvePath(fs, `${PATHS.myDocuments}\\My Pictures\\Coin Pusher`);
+    expect(coin.children.some((c) => c.story)).toBe(false);
   });
 });

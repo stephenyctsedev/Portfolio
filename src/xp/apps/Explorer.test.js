@@ -211,6 +211,47 @@ describe('explorer thumbnails', () => {
   });
 });
 
+describe('explorer story in a project folder', () => {
+  const withStory = { projects: [{ ...portfolio.projects[0], story: ['Why I built it.', 'How it went.'] }] };
+  let ctx, launched;
+  const storyLink = (win) => [...win.el.querySelectorAll('.xp-taskpane a')].find((a) => a.textContent === 'Read the story');
+  beforeEach(() => {
+    document.body.innerHTML = '<div id="screen"><div id="layer"></div></div>';
+    launched = [];
+    ctx = {
+      wm: createWindowManager(document.querySelector('#layer')),
+      fs: buildFileSystem(resume, withStory),
+      mediaBase: '/XPcomputer/',
+      registry: { launch: (id, p) => launched.push([id, p]) },
+      dialogs: { message: () => Promise.resolve('OK') },
+      menus: createMenus(document.querySelector('#screen')),
+      toDesktopPoint: (x, y) => ({ x, y }),
+    };
+  });
+
+  it('keeps the thumbnails view with the story file in the folder', () => {
+    const win = openExplorer(ctx, PROJECT);
+    expect(win.el.querySelector('.xp-explorer-items').classList.contains('xp-view-thumbnails')).toBe(true);
+    expect(win.el.querySelector('[data-name="The story.txt"]')).not.toBeNull();
+  });
+
+  it('offers "Read the story" first, and it opens the story in Notepad', () => {
+    const win = openExplorer(ctx, PROJECT);
+    const tasks = [...win.el.querySelectorAll('.xp-taskpane a')].map((a) => a.textContent);
+    expect(tasks.indexOf('Read the story')).toBeLessThan(tasks.indexOf('View as a slide show'));
+    storyLink(win).click();
+    const [app, payload] = launched.at(-1);
+    expect(app).toBe('notepad');
+    expect(payload.title).toBe('The story.txt');
+    expect(payload.text).toBe('Dior Lip Glow Face Detection\n\nWhy I built it.\n\nHow it went.');
+  });
+
+  it('offers no story link in a project folder without a story', () => {
+    ctx.fs = buildFileSystem(resume, portfolio);
+    expect(storyLink(openExplorer(ctx, PROJECT))).toBeUndefined();
+  });
+});
+
 describe('explorer internet shortcut in a project folder', () => {
   const linked = {
     projects: [{

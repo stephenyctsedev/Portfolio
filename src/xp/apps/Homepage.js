@@ -14,7 +14,9 @@ export function renderHomepage(resume, { pdfHref, repoUrl, portfolio, visitors =
   const PICTURES = `${PATHS.myDocuments}\\My Pictures`;
   const pictures = (label, path = PICTURES) => `<a href="#projects" data-app="explorer" data-path="${esc(path)}">${esc(label)}</a>`;
   // A project built at a job sits under its bullets: screenshots in My Pictures, plus the demo and source when public.
-  const projectLine = (p) => `<p class="job-project">Project: ${pictures(p.name, `${PICTURES}\\${p.folder}`)}${p.url ? ` &middot; ${external(p.url, `${p.linkVerb ?? 'Play'} the demo`)}` : ''}${p.sourceUrl ? ` &middot; ${external(p.sourceUrl, 'Source on GitHub')}` : ''}</p>`;
+  const projectLine = (p) => `<p class="job-project">Project: ${pictures(p.name, `${PICTURES}\\${p.folder}`)}${p.url ? ` &middot; ${external(p.url, `${p.linkVerb ?? 'Play'} the demo`)}` : ''}${p.sourceUrl ? ` &middot; ${external(p.sourceUrl, 'Source on GitHub')}` : ''}</p>${p.story?.length ? storyBlock(p) : ''}`;
+  // Its story folds open under that line, so it reads the same in the IE window and on a phone (where My Pictures is out of reach).
+  const storyBlock = (p) => `<details class="job-story"><summary>The story behind it</summary>${p.story.map((para) => `<p>${esc(para)}</p>`).join('')}</details>`;
 
   return `<!doctype html>
 <html><head><meta charset="utf-8"><title>${esc(displayName)}'s Homepage</title><style>${homepageCss}</style></head>
