@@ -78,13 +78,16 @@
     {
       "period": "2023 – Present",
       "title": "Store Associate",
-      "company": "Sun Wah Supermarket, Winnipeg, Canada",
+      "company": "Sun Wah Supermarket, Winnipeg",
       "bullets": [
-        "Provide assistance to customers in a fast-paced retail environment",
-        "Maintain product displays and ensure inventory is properly stocked",
-        "Communicate effectively with a diverse customer base in English, Cantonese, and Mandarin",
-        "Deliver goods to local restaurants and stores, ensuring timely and accurate order fulfillment"
-      ]
+        "Built warehouse-stock and group-buy pickup web apps used by staff, on a live Google Sheet database",
+        "React/TypeScript, Vercel serverless API, passkey (WebAuthn) sign-in, barcode scanning, Playwright tests",
+        "Serve customers in English, Cantonese and Mandarin; stock shelves"
+      ],
+      "link": {
+        "href": "https://github.com/stephenyctsedev/internal-app-demo",
+        "label": "github.com/stephenyctsedev/internal-app-demo"
+      }
     },
     {
       "period": "2021 – 2022",
@@ -121,5 +124,5 @@
     }
   ],
   "sourceBranch": "main",
-  "updated": "2026-11-17"
+  "updated": "2026-11-30"
 }
