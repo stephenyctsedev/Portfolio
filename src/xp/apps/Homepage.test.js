@@ -77,6 +77,15 @@ describe('renderHomepage', () => {
       const row = out.split('<tr>').find((r) => r.includes('Sun Wah Supermarket'));
       expect(row).toContain('Warehouse Stock &amp; Group-Buy Pickup Apps');
       expect(row).toContain('https://github.com/stephenyctsedev/internal-app-demo');
+      expect(row).toContain('<details class="job-story"><summary>The story behind it</summary>');
+    });
+    it('folds the project\'s story open under its line, one escaped paragraph each', () => {
+      const out = page({ projects: [{ ...project, story: ['Why I <built> it.', 'How it went.'] }] });
+      expect(out).toContain('</p><details class="job-story"><summary>The story behind it</summary><p>Why I &lt;built&gt; it.</p><p>How it went.</p></details>');
+    });
+    it('shows no story block for a project without a story', () => {
+      expect(page({ projects: [project] })).not.toContain('job-story');
+      expect(page({ projects: [{ ...project, story: [] }] })).not.toContain('job-story');
     });
   });
   it('links Projects and Portfolio into My Pictures rather than off-site', () => {

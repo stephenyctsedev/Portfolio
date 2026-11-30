@@ -67,11 +67,11 @@ export function openExplorer(ctx, startPath = PATHS.myComputer) {
   function go(delta) { index = Math.min(Math.max(index + delta, 0), history.length - 1); render(); }
   function setView(next) { view = next; viewLocked = true; render(); }
   // Thumbnails are for folders of photos. A project folder can also hold the shortcut to the
-  // live build, and one .url file should not send the screenshots back to the icons view.
+  // live build (and the project's story), and those should not send the screenshots back to the icons view.
   function autoView(node) {
     const children = node.children ?? [];
     const hasMedia = children.some((c) => c.mediaKind);
-    return hasMedia && children.every((c) => c.mediaKind || c.kind === 'shortcut') ? 'thumbnails' : 'icons';
+    return hasMedia && children.every((c) => c.mediaKind || c.kind === 'shortcut' || c.story) ? 'thumbnails' : 'icons';
   }
   function openNode(node) {
     if (node.open?.app === 'explorer') { navigate(node.open.payload.path); return; }
@@ -150,6 +150,7 @@ export function openExplorer(ctx, startPath = PATHS.myComputer) {
       const parentLabel = parent === PATHS.myComputer ? 'My Computer' : parent.split('\\').pop();
       const tasks = [link('Make a new folder', 'unavailable'), link('Publish this folder to the Web', 'unavailable'), link('Share this folder', 'unavailable')];
       if (node.project) tasks.unshift(link('View as a slide show', `slideshow:${node.project.slug}`));
+      if (node.children?.some((c) => c.story)) tasks.unshift(link('Read the story', 'story'));
       groups.push(['File and Folder Tasks', tasks]);
       // Never offer the folder that is already open, and never the same destination twice
       // (the parent of My Pictures is My Documents, which is also a fixed entry).
@@ -204,6 +205,7 @@ export function openExplorer(ctx, startPath = PATHS.myComputer) {
     const action = a.dataset.action;
     if (action.startsWith('nav:')) navigate(action.slice(4));
     else if (action.startsWith('slideshow:')) registry.launch('viewer', { slug: action.slice(10), index: 0, slideshow: true });
+    else if (action === 'story') openNode(currentNode().children.find((c) => c.story));
     else if (action === 'unavailable') notAvailable();
     else registry.launch(action);
   });
