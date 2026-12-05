@@ -55,6 +55,7 @@ Run before every release, in Chrome and Firefox at minimum (Edge and Safari when
 - [ ] FreeCell: run-size limit message, free cells, safe auto-play, unlimited undo, Select Game number, no-moves dialog, statistics
 - [ ] Spider Solitaire: three difficulties, deal refused with an empty column, run completion +100, hints cycle, undo, squeezed tall columns, win animation
 - [ ] Reversi: three levels, passes announced, legal-move dots, undo takes back both moves, keyboard play, playing White, Expert answers in well under a second
+- [ ] Hearts: pass left/right/across/hold rotation, 2♣ leads, illegal cards explained, hearts broken, trick pause, score sheet, moon shot, game end at 100 with ties, keyboard play
 - [ ] Pinball: launch, flippers, bumpers, targets/bank, letters/extra ball, tilt, three-ball game over with high score, pause on minimize
 - [ ] Pinball: a ball released anywhere on the playfield drains within 12 s (`table.trap.test.js`)
 - [ ] Pinball: the clear gap between the flipper tips at rest is 1.5 to 2.5 ball diameters

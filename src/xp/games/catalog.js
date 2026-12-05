@@ -13,6 +13,7 @@ export const GAMES = [
   { id: 'freecell', name: 'FreeCell', icon: 'freecell', exe: 'freecell.exe', dir: SYSTEM32, pinned: false },
   { id: 'spider', name: 'Spider Solitaire', icon: 'spider', exe: 'spider.exe', dir: SYSTEM32, pinned: false },
   { id: 'reversi', name: 'Reversi', icon: 'reversi', exe: 'reversi.exe', dir: SYSTEM32, pinned: false },
+  { id: 'hearts', name: 'Hearts', icon: 'hearts', exe: 'hearts.exe', dir: SYSTEM32, pinned: false },
 ];
 
 /** A sorted copy, for All Programs → Games and the readme. */

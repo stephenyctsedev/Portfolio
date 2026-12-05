@@ -72,7 +72,7 @@ start, the site falls back to `flat`.
   Escape closes dialogs and menus. Arrow keys move through menu items.
 - Right-click the desktop for Arrange Icons, Refresh and Properties (wallpaper picker).
   Right-click the taskbar for Task Manager.
-- Start → Run accepts `iexplore`, `winmine`, `sol`, `freecell`, `spider`, `reversi`, `pinball`, `notepad`, `explorer`,
+- Start → Run accepts `iexplore`, `winmine`, `sol`, `freecell`, `spider`, `reversi`, `hearts`, `pinball`, `notepad`, `explorer`,
   `sysprops`, `help`, `controlpanel`, `taskmgr`, `display`.
 - The tray speaker toggles sound (remembered).
 
@@ -97,6 +97,9 @@ start, the site falls back to `flat`.
 - **Reversi:** click a square, or use the arrow keys and Enter, to place a disc. Game → Options
   sets your colour, the computer's level and the legal-move dots. F2 starts a new game and
   Ctrl+Z takes back your last move.
+- **Hearts:** click three cards and Pass, then click a card (or use ← → and Enter) to play it.
+  Cards you can't play are dimmed, and the status bar says why. F2 starts a new game; Game →
+  Score Sheet shows every hand so far.
 - **Pinball:** Z and / flip; hold Space to launch; X and . nudge (three quick nudges tilt).
   F2 starts a new game, F3 pauses.
 - **Picture viewer:** ← and → move between photos, Escape closes, and the toolbar switches

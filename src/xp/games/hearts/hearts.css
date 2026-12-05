@@ -1,0 +1,53 @@
+.ht { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.ht-table { position: relative; flex: 1; min-height: 0; background: #11613a; background-image: radial-gradient(ellipse at 50% 45%, #1a7a4b, #0d5331); overflow: hidden; user-select: none; -webkit-user-select: none; font: 11px Tahoma, sans-serif; color: #fff; }
+.ht-card { position: absolute; width: 71px; height: 96px; }
+.ht-card svg { display: block; width: 71px; height: 96px; border-radius: 5px; box-shadow: 1px 1px 2px rgba(0,0,0,.4); }
+
+.ht-seat { position: absolute; }
+.ht-name { white-space: nowrap; padding: 1px 6px; border-radius: 8px; background: rgba(0,0,0,.25); display: inline-block; }
+.ht-name b { color: #ffe14d; }
+.ht-seat.turn .ht-name { background: #ffe14d; color: #000; }
+.ht-seat.turn .ht-name b { color: #000; }
+.ht-hand { position: relative; }
+
+.ht-north { top: 6px; left: 50%; transform: translateX(-50%); text-align: center; }
+.ht-north .ht-hand { height: 96px; margin-top: 4px; }
+.ht-west, .ht-east { top: 180px; width: 86px; }
+.ht-west { left: 12px; }
+.ht-east { right: 12px; text-align: right; }
+.ht-west .ht-hand, .ht-east .ht-hand { width: 71px; margin-top: 4px; }
+.ht-east .ht-hand { margin-left: auto; margin-right: 0; }
+
+.ht-south { bottom: 6px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; }
+.ht-south .ht-hand { height: 96px; }
+.ht-south .ht-card { cursor: pointer; transition: transform 120ms ease-out; }
+.ht-reduced .ht-south .ht-card { transition: none; }
+.ht-south .ht-card.selected, .ht-south .ht-card.received { transform: translateY(-18px); }
+.ht-south .ht-card.received svg { box-shadow: 0 0 0 2px #ffe14d, 1px 1px 2px rgba(0,0,0,.4); }
+.ht-south .ht-card.illegal svg { filter: brightness(.72); }
+.ht-south .ht-card:focus-visible { outline: none; }
+.ht-south .ht-card:focus-visible svg { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #316ac5; }
+
+.ht-trick { position: absolute; left: 50%; top: 50%; width: 240px; height: 196px; transform: translate(-50%, -54%); pointer-events: none; }
+.ht-slot { position: absolute; width: 71px; height: 96px; }
+.ht-slot-north { left: 84px; top: 0; }
+.ht-slot-south { left: 84px; top: 100px; }
+.ht-slot-west { left: 0; top: 50px; }
+.ht-slot-east { left: 169px; top: 50px; }
+.ht-slot .ht-card { left: 0; top: 0; }
+.ht-slot .ht-card.won svg { box-shadow: 0 0 0 2px #ffe14d, 1px 1px 2px rgba(0,0,0,.4); }
+
+.ht-pass { position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%); }
+
+.ht-status { margin: 0; }
+.ht-message { flex: 1; }
+.ht-handno { flex: 0 0 70px; }
+
+.ht-sheet-note { font-weight: bold; margin: 0 0 6px; }
+.ht-scores-wrap { max-height: 200px; overflow-y: auto; border: 1px solid #919b9c; background: #fff; }
+.ht-scores { width: 100%; border-collapse: collapse; font: 11px Tahoma, sans-serif; }
+.ht-scores th, .ht-scores td { padding: 2px 6px; text-align: right; }
+.ht-scores thead th { position: sticky; top: 0; background: #ece9d8; border-bottom: 1px solid #919b9c; }
+.ht-scores tbody th { font-weight: normal; color: #555; }
+.ht-total th, .ht-total td { font-weight: bold; border-top: 1px solid #919b9c; }
+.ht-sheet-hint { color: #444; margin: 6px 0 0; }
