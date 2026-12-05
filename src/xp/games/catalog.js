@@ -10,6 +10,7 @@ export const GAMES = [
   { id: 'winmine', name: 'Minesweeper', icon: 'mine', exe: 'winmine.exe', dir: SYSTEM32, pinned: true },
   { id: 'sol', name: 'Solitaire', icon: 'cards', exe: 'sol.exe', dir: SYSTEM32, pinned: true },
   { id: 'pinball', name: 'Pinball', icon: 'pinball', exe: 'pinball.exe', dir: ['Program Files', 'Windows NT', 'Pinball'], pinned: true },
+  { id: 'freecell', name: 'FreeCell', icon: 'freecell', exe: 'freecell.exe', dir: SYSTEM32, pinned: false },
 ];
 
 /** A sorted copy, for All Programs → Games and the readme. */

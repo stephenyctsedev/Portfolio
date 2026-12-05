@@ -1,0 +1,17 @@
+.fc { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.fc-table { position: relative; flex: 1; min-height: 0; background: #0b6b3a; overflow: hidden; outline: none; user-select: none; -webkit-user-select: none; touch-action: none; }
+.fc-zone { position: absolute; width: 71px; height: 96px; border-radius: 5px; box-sizing: border-box; }
+.fc-cell, .fc-foundation { border: 1px solid rgba(0,0,0,.35); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+.fc-cell { background: rgba(0,0,0,.08); }
+.fc-foundation::before { content: "A"; position: absolute; inset: 0; display: grid; place-items: center; font: bold 28px Georgia, serif; color: rgba(0,0,0,.25); }
+.fc-col { height: auto; bottom: 0; min-height: 96px; }
+.fc-center { position: absolute; left: 50%; top: 44px; transform: translateX(-50%); font: bold 13px Tahoma, sans-serif; color: rgba(255,255,255,.55); letter-spacing: 1px; pointer-events: none; }
+.fc-card { position: absolute; left: 0; width: 71px; height: 96px; }
+.fc-card svg { display: block; width: 71px; height: 96px; border-radius: 5px; box-shadow: 1px 1px 2px rgba(0,0,0,.4); }
+.fc-card.face-up { cursor: grab; }
+.fc-drag { position: absolute; z-index: 50; pointer-events: none; width: 71px; }
+.fc-win { position: absolute; inset: 0; z-index: 60; }
+.fc-status { margin: 0; }
+.fc-status .fc-left { min-width: 110px; flex: 0 0 auto; }
+.fc-select .field-row { margin: 8px 0; gap: 6px; }
+.fc-select input { width: 90px; }

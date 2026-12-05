@@ -72,7 +72,7 @@ start, the site falls back to `flat`.
   Escape closes dialogs and menus. Arrow keys move through menu items.
 - Right-click the desktop for Arrange Icons, Refresh and Properties (wallpaper picker).
   Right-click the taskbar for Task Manager.
-- Start → Run accepts `iexplore`, `winmine`, `sol`, `pinball`, `notepad`, `explorer`,
+- Start → Run accepts `iexplore`, `winmine`, `sol`, `freecell`, `pinball`, `notepad`, `explorer`,
   `sysprops`, `help`, `controlpanel`, `taskmgr`, `display`.
 - The tray speaker toggles sound (remembered).
 
@@ -87,6 +87,10 @@ start, the site falls back to `flat`.
   Shift+click chords; F2 starts a new game.
 - **Solitaire:** drag runs of cards; double-click sends a card to its foundation; click the
   stock to draw. F2 deals, Ctrl+Z undoes one move.
+- **FreeCell:** drag cards or runs between columns; how many cards a run can hold depends on
+  your free cells and empty columns. Double-click sends a card home or to a free cell, and safe
+  cards go home on their own (Game → Auto Play). F2 deals a new game, F3 picks a game number,
+  Ctrl+Z undoes.
 - **Pinball:** Z and / flip; hold Space to launch; X and . nudge (three quick nudges tilt).
   F2 starts a new game, F3 pauses.
 - **Picture viewer:** ← and → move between photos, Escape closes, and the toolbar switches
