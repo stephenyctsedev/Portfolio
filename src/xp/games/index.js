@@ -1,9 +1,14 @@
+import { GAMES } from './catalog.js';
+
 /** Games are code-split: each module downloads the first time its app is launched. */
-export const GAME_LOADERS = {
-  winmine: { name: 'Minesweeper', icon: 'mine', load: () => import('./minesweeper/Minesweeper.js'), open: 'openMinesweeper' },
-  sol: { name: 'Solitaire', icon: 'cards', load: () => import('./solitaire/Solitaire.js'), open: 'openSolitaire', options: (ctx) => ({ reducedMotion: ctx.reducedMotion }) },
-  pinball: { name: 'Pinball', icon: 'pinball', load: () => import('./pinball/Pinball.js'), open: 'openPinball' },
+export const LOADERS = {
+  winmine: { load: () => import('./minesweeper/Minesweeper.js'), open: 'openMinesweeper' },
+  sol: { load: () => import('./solitaire/Solitaire.js'), open: 'openSolitaire', options: (ctx) => ({ reducedMotion: ctx.reducedMotion }) },
+  pinball: { load: () => import('./pinball/Pinball.js'), open: 'openPinball' },
 };
+
+/** Catalog metadata (name, icon) merged with each game's loader, keyed by app id. */
+export const GAME_LOADERS = Object.fromEntries(GAMES.map((g) => [g.id, { name: g.name, icon: g.icon, ...LOADERS[g.id] }]));
 
 export function registerGames(registry, loaders = GAME_LOADERS) {
   for (const [id, def] of Object.entries(loaders)) {

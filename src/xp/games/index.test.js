@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createRegistry } from '../apps/registry.js';
-import { registerGames, GAME_LOADERS } from './index.js';
+import { registerGames, GAME_LOADERS, LOADERS } from './index.js';
+import { GAMES } from './catalog.js';
 
 describe('registerGames', () => {
   it('registers the three games and loads a module only when launched', async () => {
@@ -19,8 +20,14 @@ describe('registerGames', () => {
     expect(loaded).toBe(1);
     expect(calls).toEqual([['sol', true, { reducedMotion: true }], ['winmine', true]]);
   });
-  it('ships loaders for all three games', () => {
-    expect(Object.keys(GAME_LOADERS).sort()).toEqual(['pinball', 'sol', 'winmine']);
+  it('ships a loader for every catalog game and nothing else', () => {
+    expect(Object.keys(GAME_LOADERS)).toEqual(GAMES.map((g) => g.id));
+    expect(Object.keys(LOADERS).sort()).toEqual(GAMES.map((g) => g.id).sort());
+    for (const def of Object.values(GAME_LOADERS)) {
+      expect(typeof def.load).toBe('function');
+      expect(def.open).toMatch(/^open[A-Z]/);
+      expect(def.name).toBeTruthy();
+    }
   });
   it('surfaces an error dialog when a loader fails to load', async () => {
     const ctx = { reducedMotion: true, dialogs: { message: () => {} } };

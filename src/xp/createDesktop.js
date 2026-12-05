@@ -20,9 +20,10 @@ import { registerDisplayProperties, applyWallpaper } from './apps/DisplayPropert
 import { registerPictureViewer } from './apps/PictureViewer.js';
 import { registerTaskManager } from './apps/TaskManager.js';
 import { registerGames } from './games/index.js';
+import { GAMES, gamesByName } from './games/catalog.js';
 import { buildFileSystem, PATHS } from '../data/filesystem.js';
 
-const RUNNABLE = ['iexplore', 'winmine', 'sol', 'pinball', 'notepad', 'explorer', 'sysprops', 'help', 'controlpanel', 'taskmgr', 'display'];
+const RUNNABLE = ['iexplore', 'notepad', 'explorer', 'sysprops', 'help', 'controlpanel', 'taskmgr', 'display', ...GAMES.map((g) => g.id)];
 const NOT_WIN32 = ['cmd', 'calc', 'regedit', 'msconfig'];
 
 function defaultOpenExternal(url) {
@@ -121,9 +122,7 @@ export function createDesktop(rootEl, { resume, portfolio, pdfHref, mediaBase = 
       { label: 'E-mail', sublabel: 'Outlook Express', icon: 'mail', action: () => openExternal(`mailto:${resume.contact.email}`) },
       { separator: true },
       { label: 'Notepad', icon: 'notepad', action: launch('notepad') },
-      { label: 'Minesweeper', icon: 'mine', action: launch('winmine') },
-      { label: 'Solitaire', icon: 'cards', action: launch('sol') },
-      { label: 'Pinball', icon: 'pinball', action: launch('pinball') },
+      ...GAMES.filter((g) => g.pinned).map((g) => ({ label: g.name, icon: g.icon, action: launch(g.id) })),
     ],
     right: [
       { label: 'My Documents', icon: 'documents', action: launch('explorer', { path: PATHS.myDocuments }) },
@@ -137,11 +136,7 @@ export function createDesktop(rootEl, { resume, portfolio, pdfHref, mediaBase = 
     ],
     allPrograms: [
       { label: 'Accessories', icon: 'folder', children: [{ label: 'Notepad', icon: 'notepad', action: launch('notepad') }] },
-      { label: 'Games', icon: 'folder', children: [
-        { label: 'Minesweeper', icon: 'mine', action: launch('winmine') },
-        { label: 'Pinball', icon: 'pinball', action: launch('pinball') },
-        { label: 'Solitaire', icon: 'cards', action: launch('sol') },
-      ] },
+      { label: 'Games', icon: 'folder', children: gamesByName().map((g) => ({ label: g.name, icon: g.icon, action: launch(g.id) })) },
       { label: 'Internet Explorer', icon: 'ie', action: launch('iexplore') },
     ],
     onLogOff: logOff,

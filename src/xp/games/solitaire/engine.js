@@ -1,36 +1,7 @@
 // Klondike rules. Pure: no DOM, no timers. The last element of every pile is its top card.
-export const SUITS = ['S', 'H', 'D', 'C'];
-export const isRed = (suit) => suit === 'H' || suit === 'D';
+import { SUITS, isRed, card, createDeck, shuffle, mulberry32 } from '../shared/deck.js';
 
-export function card(id, faceUp = true) {
-  return { id, suit: id[0], rank: Number(id.slice(1)), faceUp };
-}
-
-export function createDeck() {
-  const deck = [];
-  for (const suit of SUITS) for (let rank = 1; rank <= 13; rank++) deck.push(card(`${suit}${rank}`, false));
-  return deck;
-}
-
-export function shuffle(cards, random = Math.random) {
-  const out = cards.slice();
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-
-/** Small seeded PRNG so tests and "game numbers" are reproducible. */
-export function mulberry32(seed) {
-  let t = seed >>> 0;
-  return () => {
-    t = (t + 0x6d2b79f5) >>> 0;
-    let r = Math.imul(t ^ (t >>> 15), 1 | t);
-    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
-}
+export { SUITS, isRed, card, createDeck, shuffle, mulberry32 };
 
 export function canStackOnTableau(c, column) {
   if (column.length === 0) return c.rank === 13;

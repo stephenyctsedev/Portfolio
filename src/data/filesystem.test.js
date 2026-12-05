@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { GAMES } from '../xp/games/catalog.js';
 import resume from './resume.json';
 import portfolioData from './portfolio.json';
 import { buildFileSystem, resolvePath, parentPath, jobOfProject, PATHS, STORY_FILE } from './filesystem.js';
@@ -64,6 +65,11 @@ describe('fake file system', () => {
   });
   it('maps executables to apps and documents to viewers', () => {
     expect(resolvePath(fs, 'C:\\WINDOWS\\system32\\sol.exe').open).toEqual({ app: 'sol' });
+    expect(resolvePath(fs, 'C:\\Program Files\\Windows NT\\Pinball\\pinball.exe').open).toEqual({ app: 'pinball' });
+    for (const g of GAMES) expect(resolvePath(fs, `C:\\${g.dir.join('\\')}\\${g.exe}`).open).toEqual({ app: g.id });
+    const system32 = resolvePath(fs, 'C:\\WINDOWS\\system32').children.map((c) => c.name);
+    expect(system32).toEqual([...system32].sort((a, b) => a.localeCompare(b)));
+    expect(system32).toContain('notepad.exe');
     expect(resolvePath(fs, `${PATHS.myDocuments}\\resume.pdf`).open).toEqual({ app: 'reader' });
   });
   it('walks parents up to My Computer or Recycle Bin', () => {
