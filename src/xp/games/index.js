@@ -6,6 +6,7 @@ export const LOADERS = {
   sol: { load: () => import('./solitaire/Solitaire.js'), open: 'openSolitaire', options: (ctx) => ({ reducedMotion: ctx.reducedMotion }) },
   pinball: { load: () => import('./pinball/Pinball.js'), open: 'openPinball' },
   freecell: { load: () => import('./freecell/FreeCell.js'), open: 'openFreeCell', options: (ctx) => ({ reducedMotion: ctx.reducedMotion }) },
+  spider: { load: () => import('./spider/Spider.js'), open: 'openSpider', options: (ctx) => ({ reducedMotion: ctx.reducedMotion }) },
 };
 
 /** Catalog metadata (name, icon) merged with each game's loader, keyed by app id. */

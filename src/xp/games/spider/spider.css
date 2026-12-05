@@ -1,0 +1,17 @@
+.sp { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.sp-table { position: relative; flex: 1; min-height: 0; background: #11613a; background-image: radial-gradient(ellipse at 50% 35%, #1a7a4b, #0d5331); overflow: hidden; outline: none; user-select: none; -webkit-user-select: none; touch-action: none; }
+.sp-col { position: absolute; width: 71px; bottom: 0; min-height: 96px; }
+.sp-col:empty { height: 96px; bottom: auto; border-radius: 5px; border: 1px dashed rgba(255,255,255,.35); box-sizing: border-box; }
+.sp-card { position: absolute; left: 0; width: 71px; height: 96px; }
+.sp-card svg { display: block; width: 71px; height: 96px; border-radius: 5px; box-shadow: 1px 1px 2px rgba(0,0,0,.4); }
+.sp-col .sp-card.face-up { cursor: grab; }
+.sp-card.sp-hint svg, .sp-col.sp-hint { outline: 3px solid #ffe14d; outline-offset: -1px; }
+.sp-done { position: absolute; height: 96px; width: 170px; pointer-events: none; }
+.sp-done-slot { position: absolute; top: 0; width: 71px; height: 96px; }
+.sp-stock { position: absolute; height: 96px; padding: 0; margin: 0; border: 0; background: none; box-shadow: none; min-width: 0; min-height: 0; cursor: pointer; }
+.sp-stock:focus-visible { outline: 2px dotted #fff; }
+.sp-drag { position: absolute; z-index: 50; pointer-events: none; width: 71px; }
+.sp-win { position: absolute; inset: 0; z-index: 60; }
+.sp-status { margin: 0; }
+.sp-status .status-bar-field { min-width: 100px; }
+.sp-difficulty fieldset { margin-bottom: 8px; }
