@@ -72,7 +72,7 @@ start, the site falls back to `flat`.
   Escape closes dialogs and menus. Arrow keys move through menu items.
 - Right-click the desktop for Arrange Icons, Refresh and Properties (wallpaper picker).
   Right-click the taskbar for Task Manager.
-- Start → Run accepts `iexplore`, `winmine`, `sol`, `freecell`, `spider`, `pinball`, `notepad`, `explorer`,
+- Start → Run accepts `iexplore`, `winmine`, `sol`, `freecell`, `spider`, `reversi`, `pinball`, `notepad`, `explorer`,
   `sysprops`, `help`, `controlpanel`, `taskmgr`, `display`.
 - The tray speaker toggles sound (remembered).
 
@@ -94,6 +94,9 @@ start, the site falls back to `flat`.
 - **Spider Solitaire:** drag runs of one suit; a full King-to-Ace run of one suit leaves the
   table for 100 points. Click the stock or press D to deal a row, H shows a move, F2 starts a new
   game and Ctrl+Z undoes. Game → Difficulty picks one, two or four suits.
+- **Reversi:** click a square, or use the arrow keys and Enter, to place a disc. Game → Options
+  sets your colour, the computer's level and the legal-move dots. F2 starts a new game and
+  Ctrl+Z takes back your last move.
 - **Pinball:** Z and / flip; hold Space to launch; X and . nudge (three quick nudges tilt).
   F2 starts a new game, F3 pauses.
 - **Picture viewer:** ← and → move between photos, Escape closes, and the toolbar switches

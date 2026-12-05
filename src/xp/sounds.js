@@ -17,6 +17,8 @@ const CUES = {
   bumper: [[700, 0, 0.06, 'square', 0.25], [1050, 0.03, 0.08, 'square', 0.2]],
   target: [[1500, 0, 0.08, 'triangle', 0.2]],
   drain: [[400, 0, 0.4, 'sawtooth', 0.2, 80]],
+  disc: [[220, 0, 0.05, 'triangle', 0.25], [660, 0.005, 0.03, 'sine', 0.06]],
+  trick: [[520, 0, 0.06, 'triangle', 0.12, 780], [780, 0.06, 0.08, 'triangle', 0.1, 1040]],
 };
 
 export function safeStorage() {
