@@ -2,7 +2,7 @@
 
 A portfolio you walk into. A three.js cyberpunk bedroom holds an old CRT PC running a
 hand-built Windows XP look-alike: Internet Explorer opens the résumé, My Pictures holds the
-projects, and the Start menu has Minesweeper, Solitaire and Pinball.
+projects, and the Start menu has seven games, from Minesweeper to Hearts.
 
 **Live:** https://stephenyctsedev.github.io/Portfolio/
 
@@ -23,8 +23,9 @@ projects, and the Start menu has Minesweeper, Solitaire and Pinball.
   window both come from the same Resume repo commit.
 - **Projects.** My Pictures has one folder per project, with an Explorer task pane, a picture
   viewer, a slideshow and video.
-- **Games.** Minesweeper, Solitaire and Pinball, each with sounds and best scores saved in the
-  browser.
+- **Games.** Minesweeper, Solitaire, FreeCell, Spider Solitaire, Reversi, Hearts and Pinball,
+  each with sounds and statistics or best scores saved in the browser. The card games share one
+  card back, and Reversi and Hearts have computer opponents that run in the page.
 - **Works everywhere.** Phones get a readable résumé page, and browsers without WebGL2 get the
   desktop full screen.
 
@@ -72,7 +73,7 @@ start, the site falls back to `flat`.
   Escape closes dialogs and menus. Arrow keys move through menu items.
 - Right-click the desktop for Arrange Icons, Refresh and Properties (wallpaper picker).
   Right-click the taskbar for Task Manager.
-- Start → Run accepts `iexplore`, `winmine`, `sol`, `pinball`, `notepad`, `explorer`,
+- Start → Run accepts `iexplore`, `winmine`, `sol`, `freecell`, `spider`, `reversi`, `hearts`, `pinball`, `notepad`, `explorer`,
   `sysprops`, `help`, `controlpanel`, `taskmgr`, `display`.
 - The tray speaker toggles sound (remembered).
 
@@ -87,6 +88,19 @@ start, the site falls back to `flat`.
   Shift+click chords; F2 starts a new game.
 - **Solitaire:** drag runs of cards; double-click sends a card to its foundation; click the
   stock to draw. F2 deals, Ctrl+Z undoes one move.
+- **FreeCell:** drag cards or runs between columns; how many cards a run can hold depends on
+  your free cells and empty columns. Double-click sends a card home or to a free cell, and safe
+  cards go home on their own (Game → Auto Play). F2 deals a new game, F3 picks a game number,
+  Ctrl+Z undoes.
+- **Spider Solitaire:** drag runs of one suit; a full King-to-Ace run of one suit leaves the
+  table for 100 points. Click the stock or press D to deal a row, H shows a move, F2 starts a new
+  game and Ctrl+Z undoes. Game → Difficulty picks one, two or four suits.
+- **Reversi:** click a square, or use the arrow keys and Enter, to place a disc. Game → Options
+  sets your colour, the computer's level and the legal-move dots. F2 starts a new game and
+  Ctrl+Z takes back your last move.
+- **Hearts:** click three cards and Pass, then click a card (or use ← → and Enter) to play it.
+  Cards you can't play are dimmed, and the status bar says why. F2 starts a new game; Game →
+  Score Sheet shows every hand so far.
 - **Pinball:** Z and / flip; hold Space to launch; X and . nudge (three quick nudges tilt).
   F2 starts a new game, F3 pauses.
 - **Picture viewer:** ← and → move between photos, Escape closes, and the toolbar switches
@@ -172,9 +186,12 @@ Registration isn't retroactive. To check that events arrive, use Reports → Rea
   three.js `CSS3DObject` on the monitor. When the camera arrives, `src/room/index.js` moves
   that element into a flat, scaled layer so clicks hit-test normally. It moves it back when you
   stand up. The desktop never reloads.
-- **Pure game logic.** Rules live in modules with no DOM access and no timers: Minesweeper's
-  `engine.js`, Solitaire's `engine.js` and `scoring.js`, Pinball's `physics.js` and `table.js`.
-  That keeps their unit tests fast and deterministic.
+- **Pure game logic.** Rules live in modules with no DOM access and no timers: each game's
+  `engine.js`, Solitaire's `scoring.js`, the Reversi and Hearts players in `ai.js`, Pinball's
+  `physics.js` and `table.js`. Randomness and computer-turn timing are passed in, which keeps
+  their unit tests fast and deterministic.
+- **One games catalog.** `src/xp/games/catalog.js` lists every game once. The Start menu, Run
+  box, `C:\WINDOWS\system32` and the lazy loaders are all built from it.
 - **No framework.** The only runtime dependencies are `three` and `xp.css`. Pinball draws to a
   `<canvas>`; everything else builds DOM nodes directly.
 - **Lazy 3D.** three.js is in a separate chunk that loads only when room mode mounts. Flat and
@@ -187,7 +204,8 @@ src/
   room/                 three.js bedroom, camera rig, CSS3D monitor
   xp/                   window manager, taskbar, Start menu, boot, sounds
   xp/apps/              Internet Explorer, Explorer, Notepad, Adobe Reader, Task Manager, …
-  xp/games/             minesweeper/, solitaire/, pinball/
+  xp/games/             catalog.js; shared/ (deck, card art, drag, stats); minesweeper/,
+                        solitaire/, freecell/, spider/, reversi/, hearts/, pinball/
   data/                 resume.json, portfolio.json, virtual file system
 scripts/                sync-resume, sync-portfolio
 docs/                   QA checklist, Lighthouse reports, design specs and plans

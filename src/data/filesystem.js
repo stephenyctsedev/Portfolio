@@ -1,3 +1,5 @@
+import { GAMES, gamesByName } from '../xp/games/catalog.js';
+
 const SEP = '\\';
 
 export const PATHS = {
@@ -97,7 +99,7 @@ Where to look:
   * Internet Explorer  -> my homepage and the PDF resume
   * My Documents\\My Pictures -> screenshots from every project I have shipped
   * My Documents\\Projects -> one text file per job
-  * Start > All Programs > Games -> Minesweeper, Solitaire, Pinball
+  * Start > All Programs > Games -> ${gamesByName().map((g) => g.name).join(', ')}
 
 Contact: ${resume.contact.email}
 LinkedIn: ${resume.contact.linkedin}
@@ -111,6 +113,7 @@ const todoText = `TODO
 [x] Build a fake Windows XP in a browser
 [ ] Defragment C:
 [ ] Beat my own Pinball high score
+[ ] Beat the computer at Reversi on Expert
 [ ] Get hired (you can help with this one)
 `;
 
@@ -133,10 +136,10 @@ export function buildFileSystem(resume, portfolio = { projects: [] }) {
     folder('Documents and Settings', [folder('Stephen', [desktop, myDocuments], { icon: 'user' })]),
     folder('Program Files', [
       folder('Internet Explorer', [exe('iexplore.exe', 'iexplore', 'ie')]),
-      folder('Windows NT', [folder('Pinball', [exe('pinball.exe', 'pinball', 'pinball')])]),
     ]),
-    folder('WINDOWS', [folder('system32', [exe('winmine.exe', 'winmine', 'mine'), exe('sol.exe', 'sol', 'cards'), exe('notepad.exe', 'notepad', 'notepad')])]),
+    folder('WINDOWS', [folder('system32', [exe('notepad.exe', 'notepad', 'notepad')])]),
   ] };
+  placeGames(cDrive);
   const root = { name: PATHS.myComputer, kind: 'root', icon: 'computer', children: [
     { name: '3½ Floppy (A:)', kind: 'drive', icon: 'floppy', children: [], open: driveError('3½ Floppy (A:)', 'Please insert a disk into drive A:.') },
     cDrive,
@@ -150,6 +153,21 @@ export function buildFileSystem(resume, portfolio = { projects: [] }) {
   assignPaths(root, '');
   assignPaths(recycle, '');
   return { root, recycle };
+}
+
+/** Put each catalog game's .exe in its folder under C:, creating folders as needed, name-sorted like Explorer. */
+function placeGames(cDrive) {
+  for (const g of GAMES) {
+    let node = cDrive;
+    for (const name of g.dir) {
+      let next = node.children.find((c) => c.kind === 'folder' && c.name === name);
+      if (!next) { next = folder(name); node.children.push(next); }
+      node = next;
+    }
+    node.children.push(exe(g.exe, g.id, g.icon));
+  }
+  const system32 = cDrive.children.find((c) => c.name === 'WINDOWS')?.children.find((c) => c.name === 'system32');
+  system32?.children.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function assignPaths(node, parent) {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { card } from './engine.js';
-import { cardFaceSvg, cardBackSvg, BACKS, rankLabel } from './cards.js';
+import { card } from './deck.js';
+import { cardFaceSvg, cardBackSvg, BACKS, rankLabel, cardEl } from './cards.js';
 
 describe('card art', () => {
   it('labels ranks like a real deck', () => {
@@ -23,5 +23,15 @@ describe('card art', () => {
     expect(new Set(BACKS.map((b) => b.svg)).size).toBe(6);
     expect(cardBackSvg(7)).toBe(BACKS[1].svg);
     for (const b of BACKS) expect(b.svg.startsWith('<svg')).toBe(true);
+  });
+  it('builds card elements with a face or the chosen back', () => {
+    const up = cardEl(card('D7'), { className: 'fc-card' });
+    expect(up.className).toBe('fc-card face-up');
+    expect(up.dataset.id).toBe('D7');
+    expect(up.innerHTML).toContain('♦');
+    const down = cardEl(card('S2:2', false), { back: 3, className: 'sp-card' });
+    expect(down.className).toBe('sp-card face-down');
+    expect(down.dataset.id).toBe('S2:2');
+    expect(down.innerHTML).toContain('id="b3"');
   });
 });

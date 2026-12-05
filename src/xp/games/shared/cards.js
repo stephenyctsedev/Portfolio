@@ -1,4 +1,4 @@
-import { isRed } from './engine.js';
+import { isRed } from './deck.js';
 
 export const CARD_W = 71;
 export const CARD_H = 96;
@@ -62,3 +62,12 @@ export const BACKS = [
 ];
 
 export const cardBackSvg = (index = 0) => BACKS[((index % BACKS.length) + BACKS.length) % BACKS.length].svg;
+
+/** A positioned-by-the-caller card element: face SVG when face up, the chosen back otherwise. */
+export function cardEl(c, { back = 0, className = 'card' } = {}) {
+  const el = document.createElement('div');
+  el.className = `${className} ${c.faceUp ? 'face-up' : 'face-down'}`;
+  el.dataset.id = c.id;
+  el.innerHTML = c.faceUp ? cardFaceSvg(c) : cardBackSvg(back);
+  return el;
+}

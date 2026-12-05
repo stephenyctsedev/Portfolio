@@ -12,7 +12,3 @@
 .sol-status { margin: 0; }
 .sol-status .status-bar-field { min-width: 120px; }
 .sol-options fieldset { margin-bottom: 8px; }
-.sol-deck-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; justify-items: center; }
-.sol-deck-choice { padding: 3px; border: 2px solid transparent; background: none; box-shadow: none; min-width: 0; min-height: 0; border-radius: 3px; }
-.sol-deck-choice svg { width: 53px; height: 72px; display: block; }
-.sol-deck-choice.selected { border-color: #316ac5; background: #d6e3f7; }

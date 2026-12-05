@@ -1,10 +1,10 @@
 import { CARD_W, CARD_H, SUIT_GLYPH, rankLabel } from './cards.js';
-import { isRed } from './engine.js';
+import { isRed } from './deck.js';
 
 /** The classic cascade: cards leave the foundations one by one, bounce along the bottom and fly out, leaving trails. */
-export function playWinAnimation(table, foundations, { random = Math.random } = {}) {
+export function playWinAnimation(table, foundations, { random = Math.random, zoneSelector = '.sol-foundation', className = 'sol-win' } = {}) {
   const canvas = document.createElement('canvas');
-  canvas.className = 'sol-win';
+  canvas.className = className;
   const W = table.clientWidth || 640;
   const H = table.clientHeight || 400;
   canvas.width = W;
@@ -12,7 +12,7 @@ export function playWinAnimation(table, foundations, { random = Math.random } = 
   table.append(canvas);
   const ctx = canvas.getContext('2d');
   const piles = foundations.map((pile) => pile.slice());
-  const zones = [...table.querySelectorAll('.sol-foundation')].map((z) => ({ x: z.offsetLeft, y: z.offsetTop }));
+  const zones = [...table.querySelectorAll(zoneSelector)].map((z) => ({ x: z.offsetLeft, y: z.offsetTop }));
   let turn = 0;
   let current = null;
   let stopped = false;
@@ -21,8 +21,8 @@ export function playWinAnimation(table, foundations, { random = Math.random } = 
   const finished = new Promise((resolve) => { resolveDone = resolve; });
 
   function pop() {
-    for (let n = 0; n < 4; n++) {
-      const i = (turn + n) % 4;
+    for (let n = 0; n < piles.length; n++) {
+      const i = (turn + n) % piles.length;
       if (!piles[i].length) continue;
       turn = i + 1;
       return { card: piles[i].pop(), x: zones[i]?.x ?? 0, y: zones[i]?.y ?? 0, vx: (random() < 0.5 ? -1 : 1) * (2 + random() * 4), vy: -(2 + random() * 3) };

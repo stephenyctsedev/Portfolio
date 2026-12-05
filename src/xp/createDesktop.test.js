@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import resume from '../data/resume.json';
 import { createDesktop } from './createDesktop.js';
+import { GAMES, gamesByName } from './games/catalog.js';
 
 describe('createDesktop', () => {
   beforeEach(() => { vi.useFakeTimers(); document.body.innerHTML = '<div id="root"></div>'; });
@@ -44,6 +45,37 @@ describe('createDesktop', () => {
     [...desktop.el.querySelectorAll('.xp-sm-item')].find((b) => b.textContent.includes('My Computer')).click();
     expect(desktop.el.querySelector('.xp-startmenu').hidden).toBe(true);
     expect(desktop.ctx.wm.windows.map((w) => w.appId)).toEqual(['iexplore', 'explorer']);
+  });
+
+  it('pins the original games and lists every catalog game under All Programs → Games', () => {
+    const desktop = mount();
+    const label = (el) => el.querySelector('.xp-sm-label').textContent;
+    const left = [...desktop.el.querySelectorAll('.xp-sm-left .xp-sm-item')].map(label);
+    const at = left.indexOf('Notepad');
+    expect(left.slice(at, at + 4)).toEqual(['Notepad', 'Minesweeper', 'Solitaire', 'Pinball']);
+    desktop.el.querySelector('.xp-start').click();
+    const item = (text) => [...desktop.el.querySelectorAll('.xp-sm-item')].find((b) => label(b) === text);
+    item('All Programs').dispatchEvent(new MouseEvent('mouseenter'));
+    item('Games').dispatchEvent(new MouseEvent('mouseenter'));
+    const games = [...desktop.el.querySelectorAll('.xp-sm-flyout[data-level="1"] .xp-sm-label')].map((l) => l.textContent);
+    expect(games).toEqual(gamesByName().map((g) => g.name));
+    expect(games).toEqual(expect.arrayContaining(['Minesweeper', 'Pinball', 'Solitaire']));
+  });
+
+  it('runs every catalog game from the Run box, with or without .exe', () => {
+    const desktop = mount();
+    const launched = [];
+    vi.spyOn(desktop.ctx.registry, 'launch').mockImplementation((id) => { launched.push(id); });
+    const runBox = (command) => {
+      desktop.el.querySelector('.xp-start').click();
+      [...desktop.el.querySelectorAll('.xp-sm-item')].find((b) => b.textContent.includes('Run...')).click();
+      const dlg = desktop.ctx.wm.windows.find((w) => w.appId === 'run');
+      dlg.el.querySelector('input').value = command;
+      dlg.el.querySelector('[data-result="OK"]').click();
+    };
+    for (const g of GAMES) runBox(g.exe.toUpperCase());
+    runBox('winmine');
+    expect(launched).toEqual([...GAMES.map((g) => g.id), 'winmine']);
   });
 
   it('runs commands and closes the focused window with Alt+F4', () => {
