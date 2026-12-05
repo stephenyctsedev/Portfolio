@@ -113,6 +113,7 @@ const todoText = `TODO
 [x] Build a fake Windows XP in a browser
 [ ] Defragment C:
 [ ] Beat my own Pinball high score
+[ ] Beat the computer at Reversi on Expert
 [ ] Get hired (you can help with this one)
 `;
 

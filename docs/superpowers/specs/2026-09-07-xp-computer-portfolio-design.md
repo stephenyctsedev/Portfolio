@@ -438,6 +438,39 @@ scores live in `localStorage` under `xpcomputer.*` keys, guarded by try/catch.
 - Rendering (`render.js`): canvas 2D at device pixel ratio, glow via shadowBlur
   sparingly, lit targets/lanes, ball trail.
 
+### 7.4 FreeCell
+
+Added by the [more-games plan](../plans/2026-12-05-more-games.md#rules), which holds the full
+rules. Eight face-up cascades, four free cells and numbered deals (1 to 1,000,000, our own
+seeded deal rather than Microsoft's). Supermoves are capped by free cells and empty columns,
+safe cards go home automatically, and undo has no limit. Statistics count played, won and
+streaks.
+
+### 7.5 Spider Solitaire
+
+One, two or four suits over 104 cards. Only one-suit runs move as a unit, a full King-to-Ace
+run leaves the table for +100, and the stock deals a row of ten (refused while a column is
+empty). Scoring starts at 500 and loses a point per move. Hints rank moves that build a
+one-suit run first. Statistics are kept per difficulty. Rules: the
+[more-games plan](../plans/2026-12-05-more-games.md#rules).
+
+### 7.6 Reversi
+
+The player against the computer on an 8×8 board, as Black or White. The computer searches with
+negamax, alpha-beta pruning and iterative deepening under a node budget, at three levels;
+Expert solves the last ten squares exactly. Passes are announced and undo takes back a move
+pair. The game is called Reversi, never Othello. Rules: the
+[more-games plan](../plans/2026-12-05-more-games.md#rules).
+
+### 7.7 Hearts
+
+The player sits South against West, North and East. The pass rotates left, right, across and
+hold; 2♣ leads; no points on the first trick; hearts are led only once broken. Shooting the
+moon gives the others 26, and the game ends at 100 with the lowest score winning. Computer
+players see only their own seat's view, and their pacing (450 ms per card, 700 ms per finished
+trick) goes through an injectable scheduler. Rules: the
+[more-games plan](../plans/2026-12-05-more-games.md#rules).
+
 ## 8. Data and content pipeline
 
 ### 8.1 `resume.json` schema
@@ -576,6 +609,9 @@ where `open` names an app id and payload. Explorer only walks this tree.
 5. **Pinball.**
 6. **Polish.** Balloon tips, Run dialog, Recycle Bin, easter eggs, performance
    pass, README final, QA checklist run.
+7. **More games.** A shared card kit and a games catalog, then FreeCell, Spider
+   Solitaire, Reversi and Hearts, each shippable on its own
+   ([plan](../plans/2026-12-05-more-games.md)).
 
 ## 15. Assumptions
 
