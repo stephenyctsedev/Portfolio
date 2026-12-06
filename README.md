@@ -2,7 +2,7 @@
 
 A portfolio you walk into. A three.js cyberpunk bedroom holds an old CRT PC running a
 hand-built Windows XP look-alike: Internet Explorer opens the résumé, My Pictures holds the
-projects, and the Start menu has seven games, from Minesweeper to Hearts.
+projects, and the Start menu has eight games, from Minesweeper to Chess.
 
 **Live:** https://stephenyctsedev.github.io/Portfolio/
 
@@ -23,9 +23,9 @@ projects, and the Start menu has seven games, from Minesweeper to Hearts.
   window both come from the same Resume repo commit.
 - **Projects.** My Pictures has one folder per project, with an Explorer task pane, a picture
   viewer, a slideshow and video.
-- **Games.** Minesweeper, Solitaire, FreeCell, Spider Solitaire, Reversi, Hearts and Pinball,
-  each with sounds and statistics or best scores saved in the browser. The card games share one
-  card back, and Reversi and Hearts have computer opponents that run in the page.
+- **Games.** Minesweeper, Solitaire, FreeCell, Spider Solitaire, Reversi, Hearts, Chess and
+  Pinball, each with sounds and statistics or best scores saved in the browser. The card games
+  share one card back, and Reversi, Hearts and Chess have computer opponents that run in the page.
 - **Works everywhere.** Phones get a readable résumé page, and browsers without WebGL2 get the
   desktop full screen.
 
@@ -73,7 +73,7 @@ start, the site falls back to `flat`.
   Escape closes dialogs and menus. Arrow keys move through menu items.
 - Right-click the desktop for Arrange Icons, Refresh and Properties (wallpaper picker).
   Right-click the taskbar for Task Manager.
-- Start → Run accepts `iexplore`, `winmine`, `sol`, `freecell`, `spider`, `reversi`, `hearts`, `pinball`, `notepad`, `explorer`,
+- Start → Run accepts `iexplore`, `winmine`, `sol`, `freecell`, `spider`, `reversi`, `hearts`, `chess`, `pinball`, `notepad`, `explorer`,
   `sysprops`, `help`, `controlpanel`, `taskmgr`, `display`.
 - The tray speaker toggles sound (remembered).
 
@@ -101,6 +101,10 @@ start, the site falls back to `flat`.
 - **Hearts:** click three cards and Pass, then click a card (or use ← → and Enter) to play it.
   Cards you can't play are dimmed, and the status bar says why. F2 starts a new game; Game →
   Score Sheet shows every hand so far.
+- **Chess:** click a piece and then a square, or drag it; the arrow keys and Enter work too, and
+  Escape drops the selection. A pawn reaching the last rank asks what to become. Game → Options
+  sets your colour, the computer's level and the legal-move dots. F2 starts a new game and Ctrl+Z
+  takes back your last move.
 - **Pinball:** Z and / flip; hold Space to launch; X and . nudge (three quick nudges tilt).
   F2 starts a new game, F3 pauses.
 - **Picture viewer:** ← and → move between photos, Escape closes, and the toolbar switches
@@ -187,9 +191,9 @@ Registration isn't retroactive. To check that events arrive, use Reports → Rea
   that element into a flat, scaled layer so clicks hit-test normally. It moves it back when you
   stand up. The desktop never reloads.
 - **Pure game logic.** Rules live in modules with no DOM access and no timers: each game's
-  `engine.js`, Solitaire's `scoring.js`, the Reversi and Hearts players in `ai.js`, Pinball's
-  `physics.js` and `table.js`. Randomness and computer-turn timing are passed in, which keeps
-  their unit tests fast and deterministic.
+  `engine.js`, Solitaire's `scoring.js`, the Reversi, Hearts and Chess players in `ai.js`,
+  Pinball's `physics.js` and `table.js`. Randomness and computer-turn timing are passed in, which
+  keeps their unit tests fast and deterministic.
 - **One games catalog.** `src/xp/games/catalog.js` lists every game once. The Start menu, Run
   box, `C:\WINDOWS\system32` and the lazy loaders are all built from it.
 - **No framework.** The only runtime dependencies are `three` and `xp.css`. Pinball draws to a
@@ -205,7 +209,7 @@ src/
   xp/                   window manager, taskbar, Start menu, boot, sounds
   xp/apps/              Internet Explorer, Explorer, Notepad, Adobe Reader, Task Manager, …
   xp/games/             catalog.js; shared/ (deck, card art, drag, stats); minesweeper/,
-                        solitaire/, freecell/, spider/, reversi/, hearts/, pinball/
+                        solitaire/, freecell/, spider/, reversi/, hearts/, chess/, pinball/
   data/                 resume.json, portfolio.json, virtual file system
 scripts/                sync-resume, sync-portfolio
 docs/                   QA checklist, Lighthouse reports, design specs and plans

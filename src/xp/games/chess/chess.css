@@ -1,0 +1,57 @@
+.ch { display: flex; flex-direction: column; flex: 1; min-height: 0; background: #ece9d8; }
+.ch-main { flex: 1; display: flex; gap: 12px; padding: 10px; min-height: 0; }
+.ch-board { position: relative; display: grid; grid-template-columns: repeat(8, 48px); grid-template-rows: repeat(8, 48px); padding: 6px; background: #5a3b1c; border: 2px solid #3d2712; border-radius: 4px; box-shadow: inset 0 0 0 2px #7a5228; align-self: flex-start; user-select: none; -webkit-user-select: none; touch-action: none; }
+
+.ch-sq { position: relative; width: 48px; height: 48px; min-width: 0; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 0; box-shadow: none; display: block; cursor: default; }
+.ch-sq.light { background: #eed8b0; }
+.ch-sq.dark { background: #a8794e; }
+.ch-sq.last.light { background: #e8d77a; }
+.ch-sq.last.dark { background: #b99a45; }
+.ch-sq.selected.light, .ch-sq.selected.dark { background: #8fb35c; }
+.ch-sq.check { background-image: radial-gradient(circle, rgba(255, 40, 20, .9) 0, rgba(230, 30, 10, .55) 40%, rgba(200, 0, 0, 0) 72%); }
+/* XP.css paints every button's hover and focus; a board square only shows its own markers. */
+.ch-board .ch-sq:not(:disabled):hover, .ch-board .ch-sq:focus { box-shadow: none; outline: none; }
+.ch-board .ch-sq:focus-visible { outline: 2px solid #1c5fd6; outline-offset: -2px; z-index: 1; }
+.ch-sq.movable, .ch-sq.target { cursor: pointer; }
+.ch-board.busy .ch-sq { cursor: progress; }
+
+.ch-piece { position: absolute; inset: 2px; display: block; pointer-events: none; z-index: 1; }
+.ch-piece svg { display: block; filter: drop-shadow(1px 1.5px 0 rgba(0, 0, 0, .25)); }
+.ch-piece.dragging { z-index: 5; filter: drop-shadow(2px 4px 3px rgba(0, 0, 0, .35)); }
+.ch-board:not(.busy) .ch-sq.movable:hover .ch-piece { transform: translateY(-1px); }
+.ch-reduced .ch-board .ch-sq.movable:hover .ch-piece:not(.dragging) { transform: none; }
+
+/* A dot on a free square you can move to, a ring around a piece you can take. */
+.ch-sq.target::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: rgba(28, 40, 20, .32); z-index: 2; pointer-events: none; }
+.ch-sq.target.capture::after { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: none; box-shadow: inset 0 0 0 4px rgba(28, 40, 20, .38); }
+.ch-board .ch-sq.target:not(:disabled):hover { box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .6); }
+
+.ch-rank, .ch-file { position: absolute; font: bold 9px Tahoma, sans-serif; line-height: 1; pointer-events: none; z-index: 0; }
+.ch-rank { left: 2px; top: 2px; }
+.ch-file { right: 2px; bottom: 2px; }
+.ch-sq.light .ch-rank, .ch-sq.light .ch-file { color: #a8794e; }
+.ch-sq.dark .ch-rank, .ch-sq.dark .ch-file { color: #eed8b0; }
+
+.ch-panel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; font: 11px Tahoma, sans-serif; }
+.ch-side { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 3px 5px; border-radius: 3px; min-height: 22px; }
+.ch-side.turn { background: #ffffe1; box-shadow: inset 0 0 0 1px #b8b69a; }
+.ch-swatch { width: 11px; height: 11px; border-radius: 50%; border: 1px solid #333; flex: none; }
+.ch-swatch.white { background: #fbf9f2; }
+.ch-swatch.black { background: #2b2b2b; }
+.ch-name { margin-right: auto; }
+.ch-taken { display: flex; flex-wrap: wrap; align-items: center; width: 100%; min-height: 15px; }
+.ch-mini { width: 15px; height: 15px; margin-right: -3px; display: inline-block; }
+.ch-lead { margin-left: 6px; color: #444; }
+
+.ch-moves { flex: 1; min-height: 0; overflow-y: auto; background: #fff; padding: 0; }
+.ch-moves table { width: 100%; border-collapse: collapse; font: 11px Tahoma, sans-serif; }
+.ch-moves th { width: 28px; padding: 1px 4px; text-align: right; font-weight: normal; color: #666; background: #f3f3ee; }
+.ch-moves td { width: 50%; padding: 1px 6px; white-space: nowrap; }
+.ch-moves td.current { background: #316ac5; color: #fff; }
+.ch-level { color: #444; }
+.ch-status { margin: 0; }
+
+.ch-options fieldset { margin-bottom: 8px; }
+.ch-promo p { margin: 0 0 8px; }
+.ch-promo-row { display: flex; gap: 6px; justify-content: center; }
+.ch-promo-row button { width: 48px; height: 48px; min-width: 0; padding: 2px; }
