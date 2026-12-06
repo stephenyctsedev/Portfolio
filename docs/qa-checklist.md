@@ -55,6 +55,7 @@ Run before every release, in Chrome and Firefox at minimum (Edge and Safari when
 - [ ] FreeCell: run-size limit message, free cells, safe auto-play, unlimited undo, Select Game number, no-moves dialog, statistics
 - [ ] Spider Solitaire: three difficulties, deal refused with an empty column, run completion +100, hints cycle, undo, squeezed tall columns, win animation
 - [ ] Reversi: three levels, passes announced, legal-move dots, undo takes back both moves, keyboard play, playing White, Expert answers in well under a second
+- [ ] Chess: click, drag and keyboard moves; castling both ways; en passant; promotion picker (and backing out of it); check highlight; checkmate, stalemate and repetition dialogs; undo takes back both moves; playing Black turns the board; each level answers within about two seconds, also in room mode
 - [ ] Hearts: pass left/right/across/hold rotation, 2♣ leads, illegal cards explained, hearts broken, trick pause, score sheet, moon shot, game end at 100 with ties, keyboard play
 - [ ] Pinball: launch, flippers, bumpers, targets/bank, letters/extra ball, tilt, three-ball game over with high score, pause on minimize
 - [ ] Pinball: a ball released anywhere on the playfield drains within 12 s (`table.trap.test.js`)

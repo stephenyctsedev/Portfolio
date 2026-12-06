@@ -471,6 +471,28 @@ players see only their own seat's view, and their pacing (450 ms per card, 700 m
 trick) goes through an injectable scheduler. Rules: the
 [more-games plan](../plans/2026-12-05-more-games.md#rules).
 
+### 7.8 Chess
+
+The player against the computer, as White or Black; the board turns round for Black. Every FIDE
+rule of play is in: castling (not out of, through or into check), en passant, promotion with a
+piece picker, and draws by stalemate, threefold repetition, the fifty-move rule and insufficient
+material, which end the game on their own rather than waiting for a claim. Moves are by click,
+drag or keyboard, with legal-move dots, last-move and check highlights, a move list in algebraic
+notation and captured pieces with the material lead. Undo takes back a move pair.
+
+- `engine.js`: a 64-square board of signed pieces, moves packed into integers, make/unmake
+  with a 32-bit Zobrist hash. Move generation is checked against published perft counts for five
+  positions.
+- `ai.js`: negamax with alpha-beta pruning, iterative deepening, a capture-only quiescence
+  search, check extensions, MVV-LVA and killer-move ordering and repetition detection, under a
+  node budget and a 2.5 s time limit. Evaluation is material, piece-square tables generated from
+  simple rules, a bishop pair bonus, a king that blends from sheltering to centralising by game
+  phase, and a mop-up term that drives a lone king to the edge. Beginner (depth 1), Intermediate
+  (depth 3) and Expert (up to depth 6) differ in depth, budget and how much random noise blurs
+  their judgement; a forced mate is never blurred.
+- `pieces.js`: original SVG piece drawings, shared by the board, the captured-pieces row and
+  the promotion picker.
+
 ## 8. Data and content pipeline
 
 ### 8.1 `resume.json` schema
@@ -591,7 +613,8 @@ where `open` names an app id and payload. Explorer only walks this tree.
 - No Microsoft bitmaps, icons, wallpapers, sounds, fonts, or card art. The
   four-colour flag is an original SVG drawing that is deliberately reminiscent
   of the Windows mark; it is the one recognisable brand shape on the site.
-  Names used in menus are generic ("Pinball", "Minesweeper", "Solitaire").
+  Names used in menus are generic ("Pinball", "Minesweeper", "Solitaire", "Chess").
+  The chess pieces are drawn for this project, not taken from a font or a published set.
 - README states this stance and credits XP.css and three.js.
 
 ## 14. Phases (each shippable)
@@ -612,6 +635,7 @@ where `open` names an app id and payload. Explorer only walks this tree.
 7. **More games.** A shared card kit and a games catalog, then FreeCell, Spider
    Solitaire, Reversi and Hearts, each shippable on its own
    ([plan](../plans/2026-12-05-more-games.md)).
+8. **Chess.** One catalog entry and the `chess/` folder (§7.8).
 
 ## 15. Assumptions
 
