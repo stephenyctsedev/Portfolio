@@ -18,9 +18,9 @@ export function openTaskManager(ctx) {
   content.className = 'xp-tm';
   content.innerHTML = `
     <menu role="tablist">
-      <li role="tab" aria-selected="true"><a href="#apps">Applications</a></li>
-      <li role="tab"><a href="#procs">Processes</a></li>
-      <li role="tab"><a href="#perf">Performance</a></li>
+      <button type="button" role="tab" data-tab="apps" aria-selected="true">Applications</button>
+      <button type="button" role="tab" data-tab="procs" aria-selected="false">Processes</button>
+      <button type="button" role="tab" data-tab="perf" aria-selected="false">Performance</button>
     </menu>
     <div class="window" role="tabpanel" data-tab="apps">
       <div class="sunken-panel xp-tm-list"><table class="xp-tm-apps"><thead><tr><th>Task</th><th>Status</th></tr></thead><tbody></tbody></table></div>
@@ -64,7 +64,7 @@ export function openTaskManager(ctx) {
     const tab = e.target.closest('[role="tab"]');
     if (!tab) return;
     e.preventDefault();
-    const name = tab.querySelector('a').getAttribute('href').slice(1);
+    const name = tab.dataset.tab;
     content.querySelectorAll('[role="tab"]').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
     content.querySelectorAll('[role="tabpanel"]').forEach((p) => { p.hidden = p.dataset.tab !== name; });
   });

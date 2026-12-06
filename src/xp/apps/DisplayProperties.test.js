@@ -30,12 +30,12 @@ describe('Display Properties', () => {
     expect(desktopEl.style.background).toContain('gradient');
     expect(ctx.wm.windows).toHaveLength(0);
   });
-  it('prevents tab anchor clicks from navigating the browser', () => {
+  it('uses xp.css button tabs, which cannot navigate the browser', () => {
     const win = openDisplayProperties(ctx);
-    const tabAnchor = win.el.querySelector('[role="tab"] a');
-    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
-    tabAnchor.dispatchEvent(event);
-    expect(event.defaultPrevented).toBe(true);
+    const tabs = [...win.el.querySelectorAll('[role="tablist"] > [role="tab"]')];
+    expect(tabs.map((t) => t.textContent)).toEqual(['Themes', 'Desktop', 'Settings']);
+    expect(tabs.every((t) => t.tagName === 'BUTTON' && t.type === 'button')).toBe(true);
+    expect(win.el.querySelector('[role="tab"][aria-selected="true"]').textContent).toBe('Desktop');
   });
   it('focuses the existing dialog instead of opening a second one', () => {
     const first = openDisplayProperties(ctx);

@@ -43,7 +43,9 @@ export function createDialogs(wm, { sounds } = {}) {
         appId: 'dialog', title, icon: KIND_ICON[kind] ?? 'infoIcon', dialog: true, width: w, height: h, ...centerOn(owner, w, h), content: body,
         onClose: () => { owner?.el.classList.remove('xp-inert'); resolve(result ?? fallback); },
       });
-      body.querySelector('button.default')?.focus();
+      // Next tick, like the Run box's input: a box opened from a keydown (Enter in the Run box)
+      // would otherwise take that same key's activation on its default button and close at once.
+      setTimeout(() => { if (body.isConnected) body.querySelector('button.default')?.focus(); }, 0);
     });
   }
 
