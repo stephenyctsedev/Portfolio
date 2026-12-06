@@ -24,7 +24,7 @@ export function openDisplayProperties(ctx) {
   const content = document.createElement('div');
   content.className = 'xp-display';
   content.innerHTML = `
-    <menu role="tablist"><li role="tab"><a href="#themes">Themes</a></li><li role="tab" aria-selected="true"><a href="#desktop">Desktop</a></li><li role="tab"><a href="#settings">Settings</a></li></menu>
+    <menu role="tablist"><button type="button" role="tab" data-tab="themes" aria-selected="false">Themes</button><button type="button" role="tab" data-tab="desktop" aria-selected="true">Desktop</button><button type="button" role="tab" data-tab="settings" aria-selected="false">Settings</button></menu>
     <div class="window" role="tabpanel">
       <div class="xp-display-monitor"><div class="xp-display-preview"></div><span class="xp-display-stand"></span></div>
       <div class="field-row-stacked"><label for="xp-wallpaper">Background:</label>
@@ -40,11 +40,6 @@ export function openDisplayProperties(ctx) {
   select.addEventListener('change', () => { choice = select.value; showPreview(); });
   const win = wm.open({ appId: 'display', title: 'Display Properties', icon: 'controlpanel', dialog: true, width: 400, height: 430, content });
   const apply = () => { storage.set(KEY, choice); applyWallpaper(desktopEl, choice, wallpaperUrl); };
-  content.querySelector('[role="tablist"]').addEventListener('click', (e) => {
-    const tab = e.target.closest('[role="tab"]');
-    if (!tab) return;
-    e.preventDefault();
-  });
   content.addEventListener('click', (e) => {
     const result = e.target.closest('[data-result]')?.dataset.result;
     if (result === 'OK') { apply(); win.close(); }

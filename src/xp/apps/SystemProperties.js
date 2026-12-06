@@ -13,9 +13,9 @@ export function openSystemProperties(ctx) {
   body.className = 'xp-sysprops';
   body.innerHTML = `
     <menu role="tablist">
-      <li role="tab" aria-selected="true"><a href="#general">General</a></li>
-      <li role="tab"><a href="#hardware">Hardware</a></li>
-      <li role="tab"><a href="#about">About</a></li>
+      <button type="button" role="tab" data-tab="general" aria-selected="true">General</button>
+      <button type="button" role="tab" data-tab="hardware" aria-selected="false">Hardware</button>
+      <button type="button" role="tab" data-tab="about" aria-selected="false">About</button>
     </menu>
     <div class="window" role="tabpanel" data-tab="general"><div class="xp-sysprops-grid">
       <span class="xp-sysprops-ico"></span>
@@ -41,7 +41,7 @@ export function openSystemProperties(ctx) {
     const tab = e.target.closest('[role="tab"]');
     if (!tab) return;
     e.preventDefault();
-    const name = tab.querySelector('a').getAttribute('href').slice(1);
+    const name = tab.dataset.tab;
     for (const t of body.querySelectorAll('[role="tab"]')) t.setAttribute('aria-selected', String(t === tab));
     for (const panel of body.querySelectorAll('[role="tabpanel"]')) panel.hidden = panel.dataset.tab !== name;
   });

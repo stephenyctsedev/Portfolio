@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { createWindowManager } from './WindowManager.js';
 import { createDialogs } from './Dialog.js';
 
@@ -23,6 +23,17 @@ describe('dialogs', () => {
     await expect(p).resolves.toBe('Retry');
     expect(owner.el.classList.contains('xp-inert')).toBe(false);
     expect(played).toContain('error');
+  });
+
+  it('focuses the default button only after the opening keystroke has finished', () => {
+    vi.useFakeTimers();
+    try {
+      dialogs.message({ text: 'x', buttons: ['Yes', 'No'], defaultButton: 1 });
+      const no = wm.windows[0].el.querySelector('button[data-result="No"]');
+      expect(document.activeElement).not.toBe(no);
+      vi.runAllTimers();
+      expect(document.activeElement).toBe(no);
+    } finally { vi.useRealTimers(); }
   });
 
   it('resolves Cancel when closed from the title bar', async () => {
