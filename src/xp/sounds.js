@@ -19,6 +19,9 @@ const CUES = {
   drain: [[400, 0, 0.4, 'sawtooth', 0.2, 80]],
   disc: [[220, 0, 0.05, 'triangle', 0.25], [660, 0.005, 0.03, 'sine', 0.06]],
   trick: [[520, 0, 0.06, 'triangle', 0.12, 780], [780, 0.06, 0.08, 'triangle', 0.1, 1040]],
+  piece: [[160, 0, 0.06, 'triangle', 0.3], [480, 0.004, 0.03, 'sine', 0.08]],
+  capture: [[140, 0, 0.07, 'triangle', 0.32], [320, 0.03, 0.05, 'triangle', 0.22], [900, 0.03, 0.03, 'sine', 0.06]],
+  check: [[160, 0, 0.06, 'triangle', 0.3], [990, 0.05, 0.12, 'sine', 0.16], [1320, 0.12, 0.14, 'sine', 0.12]],
 };
 
 export function safeStorage() {

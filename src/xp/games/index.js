@@ -9,6 +9,7 @@ export const LOADERS = {
   spider: { load: () => import('./spider/Spider.js'), open: 'openSpider', options: (ctx) => ({ reducedMotion: ctx.reducedMotion }) },
   reversi: { load: () => import('./reversi/Reversi.js'), open: 'openReversi', options: (ctx) => ({ reducedMotion: ctx.reducedMotion }) },
   hearts: { load: () => import('./hearts/Hearts.js'), open: 'openHearts', options: (ctx) => ({ reducedMotion: ctx.reducedMotion }) },
+  chess: { load: () => import('./chess/Chess.js'), open: 'openChess', options: (ctx) => ({ reducedMotion: ctx.reducedMotion }) },
 };
 
 /** Catalog metadata (name, icon) merged with each game's loader, keyed by app id. */
